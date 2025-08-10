@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>20th Monthsary Greetings - Bherlene/Nene</title>
+    <style>
+        body {
+            background-color: pink;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            text-align: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        h1 {
+            color: white;
+            font-size: 2.5em;
+            text-shadow: 2px 2px #ff66b2;
+        }
+
+        p {
+            color: white;
+            font-size: 1.3em;
+        }
+
+        button {
+            background-color: white;
+            color: hotpink;
+            border: none;
+            padding: 10px 20px;
+            margin: 10px;
+            border-radius: 20px;
+            font-size: 1em;
+            cursor: pointer;
+            box-shadow: 2px 2px #ff99cc;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: hotpink;
+            color: white;
+        }
+
+        /* Floating hearts animation */
+        .heart {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background-color: red;
+            transform: rotate(45deg);
+            animation: float 5s linear infinite;
+        }
+
+        .heart::before,
+        .heart::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: red;
+            border-radius: 50%;
+        }
+
+        .heart::before {
+            top: -10px;
+            left: 0;
+        }
+
+        .heart::after {
+            left: -10px;
+            top: 0;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(45deg); opacity: 1; }
+            100% { transform: translateY(-800px) rotate(45deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Happy 20th Monthsary, Bherlene / Nene ❤️</h1>
+    <p>Hi love! I have some questions for you... 😘</p>
+
+    <div id="question-container">
+        <p><b>Do you promise to never break our love and keep it forever? 💍</b></p>
+        <button onclick="nextQuestion(true)">Yes</button>
+        <button onclick="nextQuestion(false)">No</button>
+    </div>
+
+    <script>
+        const questions = [
+            "Do you promise to never break our love and keep it forever? 💍",
+            "Do you love me more than the stars love the night sky? 🌌",
+            "Will you stay with me no matter what happens? 💖"
+        ];
+
+        let currentQuestion = 0;
+
+        function nextQuestion(answer) {
+            if (!answer) {
+                alert("Aww 😢 Babe, I know you love me! Let's try again!");
+                return;
+            }
+            currentQuestion++;
+            if (currentQuestion < questions.length) {
+                document.getElementById("question-container").innerHTML = `
+                    <p><b>${questions[currentQuestion]}</b></p>
+                    <button onclick="nextQuestion(true)">Yes</button>
+                    <button onclick="nextQuestion(false)">No</button>
+                `;
+            } else {
+                showLoveMessage();
+            }
+        }
+
+        function showLoveMessage() {
+            document.getElementById("question-container").innerHTML = `
+                <h2>💌 Babe, Happy 20th Monthsary! 💌</h2>
+                <p>Alam mo ba babe, sa bawat araw na kasama kita, mas lalo kong naiisip na ikaw lang ang gusto kong makasama habang buhay.  
+                Kahit anong unos ang dumating, pipiliin at pipiliin pa rin kita. Thank you sa love, sa care, at sa pagiging ikaw.  
+                Mahal na mahal kita, hanggang sa dulo ng walang hanggan. 💖</p>
+            `;
+        }
+
+        // Create floating hearts
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.className = "heart";
+            heart.style.left = Math.random() * window.innerWidth + "px";
+            heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(createHeart, 300);
+    </script>
+
+</body>
+</html>
